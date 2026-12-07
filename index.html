@@ -2,7 +2,12 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101820"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="MY TRIP"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><title>MY TRIP</title>
+<meta name="theme-color" content="#101820">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MY TRIP">
+<link rel="apple-touch-icon" href="icon-180.png"><title>MY TRIP</title>
 <style>
 :root{--bg:#f3f4f2;--card:#fff;--ink:#172126;--muted:#858d8e;--line:#e8ebe8;--dark:#101820;--lime:#c7f36b;--accent:#d9f2a3;--shadow:0 8px 28px #18251b0b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif}
@@ -23,6 +28,31 @@ label{display:block;font-size:11px;font-weight:700;color:#667071;margin:10px 0 5
 .check{width:19px;height:19px;accent-color:#172126;flex-shrink:0}.done{text-decoration:line-through;color:#9ba2a0}.empty{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 .bottomnote{text-align:center;color:#a0a7a3;font-size:9px;margin:25px 0 0}
 @media(min-width:560px){main{padding-left:24px;padding-right:24px}.hero{padding:26px}.hero h1{font-size:34px}}
+
+/* MY TRIP responsive layout correction */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+main { width: 100%; min-width: 0; }
+.card, .panel, .row, .row > div { min-width: 0; max-width: 100%; }
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+.row > * { width: 100%; min-width: 0; max-width: 100%; }
+.row input, .row select, .row textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+input, select, textarea, button { max-width: 100%; }
+button { white-space: normal; }
+@media (max-width: 420px) {
+  .row { grid-template-columns: minmax(0, 1fr); }
+}
+
 </style></head>
 <body><main>
 <div class="top"><div class="logo">MY TRIP<small>PLAN YOUR NEXT STORY</small></div><div class="avatar">M</div></div>
@@ -86,5 +116,9 @@ function renderPlan(){let t=current(document.getElementById('planTrip')?.value);
 function renderMoney(){let t=current(document.getElementById('moneyTrip')?.value);if(!t){document.getElementById('budgetNum').textContent=yen(0);document.getElementById('savedNum').textContent=yen(0);document.getElementById('saveBar').style.width='0';document.getElementById('savePercent').textContent='旅行を作成すると予算を管理できます';document.getElementById('moneyHistory').innerHTML='';return}let pct=t.budget?Math.min(100,Math.round(t.saved/t.budget*100)):0;document.getElementById('budgetNum').textContent=yen(t.budget);document.getElementById('savedNum').textContent=yen(t.saved);document.getElementById('saveBar').style.width=pct+'%';document.getElementById('savePercent').textContent=pct+'% 達成';document.getElementById('moneyHistory').innerHTML=t.history.length?t.history.map(h=>`<div class="listitem"><div class="time">${esc(h.date)}</div><div style="flex:1"><b>${esc(h.memo|| (h.type==='save'?'貯金':'支出'))}</b><small>${h.type==='save'?'貯金':'支出'}</small></div><b style="color:${h.type==='save'?'#527967':'#a15e54'}">${h.type==='save'?'+':'−'}${yen(h.amount)}</b></div>`).join(''):'<div class="empty">記録はまだありません。</div>'}
 function renderChecks(){let t=current(document.getElementById('checkTrip')?.value);if(!t){document.getElementById('checkList').innerHTML='<div class="empty">旅行を作成すると持ち物を管理できます。</div>';return}t.checked=t.checked||[];document.getElementById('checkList').innerHTML=t.checks.map((v,i)=>`<div class="listitem"><input class="check" type="checkbox" ${t.checked[i]?'checked':''} onchange="toggleCheck(${i})"><b class="${t.checked[i]?'done':''}">${esc(v)}</b></div>`).join('');document.getElementById('prepList').innerHTML=['交通・ホテルの予約確認','チケット・営業時間の確認','天気予報をチェック','スマホ・カメラの充電'].map(x=>`<div class="listitem"><span style="color:#8b9690">◇</span><b>${x}</b></div>`).join('')}
 renderAll();
-if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }
-</script></body></html>
+</script><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+}
+</script>
+</body></html>
