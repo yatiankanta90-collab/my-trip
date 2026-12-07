@@ -52,7 +52,39 @@ button { white-space: normal; }
 @media (max-width: 420px) {
   .row { grid-template-columns: minmax(0, 1fr); }
 }
-
+/* 入力欄のズレ修正 */
+.row {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  gap: 10px;
+}
+.row > div {
+  min-width: 0 !important;
+  width: 100%;
+  max-width: 100%;
+}
+.row input,
+.row select,
+.row textarea {
+  display: block;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+input[type="date"],
+input[type="time"] {
+  -webkit-appearance: none;
+  appearance: none;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+}
+.card {
+  min-width: 0;
+  max-width: 100%;
+}
 </style></head>
 <body><main>
 <div class="top"><div class="logo">MY TRIP<small>PLAN YOUR NEXT STORY</small></div><div class="avatar">M</div></div>
